@@ -1,0 +1,43 @@
+import java.util.*;
+
+class Main {
+
+    static void quickSort(int arr[], int start, int end) {
+
+        if (start < end) {
+
+            int pivot = arr[end];
+
+            int i = start - 1;
+
+            for (int j = start; j < end; j++) {
+
+                if (arr[j] < pivot) {
+                    i++;
+
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+
+            int temp = arr[i + 1];
+            arr[i + 1] = arr[end];
+            arr[end] = temp;
+
+            int p = i + 1;
+
+            quickSort(arr, start, p - 1);
+            quickSort(arr, p + 1, end);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 3, 8, 2, 7};
+
+        quickSort(arr, 0, arr.length - 1);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
